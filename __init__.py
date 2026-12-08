@@ -151,10 +151,11 @@ class NinjaFaceCrop:
         sx = preview.width / image.shape[1]
         sy = preview.height / image.shape[0]
         draw = ImageDraw.Draw(preview)
+        font_size = 2 * max(12, min(preview.size) // 35)
         try:
-            font = ImageFont.truetype("DejaVuSans.ttf", max(12, min(preview.size) // 35))
+            font = ImageFont.truetype("DejaVuSans.ttf", font_size)
         except OSError:
-            font = ImageFont.load_default()
+            font = ImageFont.load_default(size=font_size)
         colors = ("#ff5252", "#00e5ff", "#ffdc40", "#69f06c", "#ef82ff", "#ff9f43")
         for _, (x1, y1, x2, y2) in custom_boxes:
             left, top = max(0, x1 * sx), max(0, y1 * sy)

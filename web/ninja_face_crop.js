@@ -24,13 +24,11 @@ app.registerExtension({
             const toggle = this.widgets?.find((w) => w.name === "custom_crop");
             if (!toggle) return result;
             const controls = this.widgets.filter((w) => ["width", "height", "x_offset", "y_offset"].includes(w.name));
-            const originalProperties = controls.map((widget) => ({ widget, type: widget.type, computeSize: widget.computeSize }));
             const update = () => {
-                for (const { widget, type, computeSize } of originalProperties) {
-                    widget.type = toggle.value ? type : "hidden";
-                    widget.computeSize = toggle.value ? computeSize : () => [0, -4];
+                for (const widget of controls) {
+                    widget.disabled = !toggle.value;
+                    widget.options.disabled = !toggle.value;
                 }
-                this.setSize(this.computeSize());
                 this.setDirtyCanvas(true, true);
             };
             const callback = toggle.callback;
